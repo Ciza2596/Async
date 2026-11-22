@@ -31,7 +31,7 @@ namespace CizaAsync
 		private readonly Func<T> _factory;
 		private readonly Options _options;
 
-		private T? lastReturned;
+		private T? _lastReturned;
 
 		/// <summary>The total number of objects managed by the pool.</summary>
 		public int Total { get; private set; }
@@ -42,7 +42,7 @@ namespace CizaAsync
 		/// <summary>
 		/// Number of "free" objects, ie rented and returned, available for rent w/o allocation.
 		/// </summary>
-		public int Available => _pool.Count + (lastReturned != null ? 1 : 0);
+		public int Available => _pool.Count + (_lastReturned != null ? 1 : 0);
 
 		/// <param name="factory">Factory function to create pooled objects.</param>
 		/// <param name="options">Options to configure the pool behaviour.</param>
@@ -60,10 +60,10 @@ namespace CizaAsync
 			if (!PoolingEnabled)
 				return _factory();
 			T obj;
-			if (lastReturned != null)
+			if (_lastReturned != null)
 			{
-				obj = lastReturned;
-				lastReturned = default(T);
+				obj = _lastReturned;
+				_lastReturned = default(T);
 			}
 			else if (_pool.Count == 0)
 			{
@@ -100,8 +100,8 @@ namespace CizaAsync
 			if (onReturn != null)
 				onReturn(obj);
 
-			if (lastReturned == null)
-				lastReturned = obj;
+			if (_lastReturned == null)
+				_lastReturned = obj;
 
 			else if (Available < _options.MaxSize)
 				_pool.Push(obj);
@@ -125,13 +125,13 @@ namespace CizaAsync
 			{
 				foreach (T obj in _pool)
 					onDrop(obj);
-				if (lastReturned != null)
-					onDrop(lastReturned);
+				if (_lastReturned != null)
+					onDrop(_lastReturned);
 			}
 
 			Total = 0;
 			_pool.Clear();
-			lastReturned = default(T);
+			_lastReturned = default(T);
 		}
 
 		public void Dispose() => Drop();

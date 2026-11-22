@@ -14,10 +14,10 @@ namespace CizaAsync
 	{
 		private static class ResultSource<T>
 		{
-			public static readonly AwaitableCompletionSource<T> Source = new();
+			public static readonly AwaitableCompletionSource<T> SOURCE = new AwaitableCompletionSource<T>();
 		}
 
-		private static readonly AwaitableCompletionSource cs = new();
+		private static readonly AwaitableCompletionSource COMPLETION_SOURCE = new AwaitableCompletionSource();
 
 		/// <summary>
 		/// Gets an awaitable that has already completed successfully.
@@ -32,9 +32,9 @@ namespace CizaAsync
 		{
 			get
 			{
-				cs.SetResult();
-				var awaitable = cs.Awaitable;
-				cs.Reset();
+				COMPLETION_SOURCE.SetResult();
+				var awaitable = COMPLETION_SOURCE.Awaitable;
+				COMPLETION_SOURCE.Reset();
 				return awaitable;
 			}
 		}
@@ -44,7 +44,7 @@ namespace CizaAsync
 		/// </summary>
 		public static Awaitable<T> Result<T>(T result)
 		{
-			var cs = ResultSource<T>.Source;
+			var cs = ResultSource<T>.SOURCE;
 			cs.SetResult(result);
 			var awaitable = cs.Awaitable;
 			cs.Reset();
