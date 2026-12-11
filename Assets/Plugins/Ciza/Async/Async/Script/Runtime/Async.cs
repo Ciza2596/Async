@@ -82,28 +82,28 @@ namespace CizaAsync
 			action();
 		}
 
-		/// <inheritdoc cref="Then"/>
+		/// <inheritdoc cref="ThenAsync(Awaitable, Action)"/>
 		public static async Awaitable ThenAsync(this Awaitable awaitable, Func<Awaitable> fn)
 		{
 			await awaitable;
 			await fn();
 		}
 
-		/// <inheritdoc cref="Then"/>
+		/// <inheritdoc cref="ThenAsync(Awaitable, Action)"/>
 		public static async Awaitable ThenAsync<T>(this Awaitable<T> awaitable, Action<T> action)
 		{
 			var result = await awaitable;
 			action(result);
 		}
 
-		/// <inheritdoc cref="Then"/>
+		/// <inheritdoc cref="ThenAsync(Awaitable, Action)"/>
 		public static async Awaitable<R> ThenAsync<T, R>(this Awaitable<T> awaitable, Func<T, R> fn)
 		{
 			var result = await awaitable;
 			return fn(result);
 		}
 
-		/// <inheritdoc cref="Then"/>
+		/// <inheritdoc cref="ThenAsync(Awaitable, Action)"/>
 		public static async Awaitable ThenAsync<T>(this Awaitable<T> awaitable, Func<T, Awaitable> fn)
 		{
 			var result = await awaitable;
@@ -328,7 +328,7 @@ namespace CizaAsync
 		}
 
 		/// <summary>
-		/// Converts the awaitable to a standard .NET task.
+		/// Converts the awaitable with result to an awaitable without result, discarding the result.
 		/// </summary>
 		public static async Awaitable ToAwaitable<T>(this Awaitable<T> awaitable)
 		{
