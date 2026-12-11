@@ -5,21 +5,6 @@
 > 讀者：使用本套件的專案（Host）與其他 Ciza 插件。只寫怎麼呼叫；內部結構見 `Feature/Architecture.md`。
 > 在 Host 的位置：`Library/PackageCache/com.ciza.async@*/`，**唯讀**。要改套件請到 repo `Ciza2596/Async`。
 
-## 目錄
-
-1. [概觀](#1-概觀)
-2. [必守規則](#2-必守規則)
-3. [Installer](#3-installer)
-4. [生命週期](#4-生命週期)
-5. [主要 API](#5-主要-api)
-6. [存讀檔](#6-存讀檔)
-7. [製作資料](#7-製作資料)
-8. [慣例](#8-慣例)
-9. [不要直接呼叫](#9-不要直接呼叫)
-10. [已知限制](#10-已知限制)
-
----
-
 ## 1. 概觀
 
 以 Unity `Awaitable` 為基礎的非同步工具。幾乎所有 Ciza 插件的 `*Async` 方法都用 `AsyncToken` 當取消參數。
