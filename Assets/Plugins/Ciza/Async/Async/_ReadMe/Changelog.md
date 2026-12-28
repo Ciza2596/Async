@@ -21,7 +21,7 @@
 
 ### 文件
 
-- 新增 `_ReadMe/`（`_Index.md`、`Usage.md`、`Feature/Architecture.md`、`Changelog.md`、`Fixed/`）；註解修正的細節見 `Fixed/20261210_ReadMeBugFix.md`。
+- 新增 `_ReadMe/`（`_Index.md`、`Usage.md`、`Feature/Architecture.md`、`Changelog.md`、`Fixed/`）；註解修正的細節見 `Fixed/Done/20261210_ReadMeBugFix.md`。
 
 ## 2026-11-22 (0cbb3767)
 

@@ -1,6 +1,6 @@
 # ReadMe Bug Fix
 
-> 狀態：Ongoing（已實作，待 Unity 驗證與 commit）
+> 狀態：Done（完成日期 2026-12-11，313ff49）。驗證：2026-12-28 逐項核對，修正都在目前的程式中；下文「待做」的 Unity 實測沒有執行紀錄。
 > 套件：`com.ciza.async`
 
 撰寫 `_ReadMe/` 時發現的 XML 註解與實際行為不符之處。只改註解，公開 API 與執行期行為不變。
