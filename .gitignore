@@ -144,6 +144,9 @@ crashlytics-build.properties
 *.sln.iml
 .vscode/
 
+# Obsidian vault settings (editor-only, not game content)
+.obsidian/
+
 # OS generated files
 .DS_Store
 Thumbs.db
